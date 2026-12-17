@@ -1,0 +1,12 @@
+{
+  "name": "shohoj-sheba",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node design/export.mjs",
+    "check": "node design/check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
