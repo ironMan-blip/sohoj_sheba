@@ -1,4 +1,4 @@
-/* Shohoj Sheba design system. Every colour pair used for text is AA (4.5:1) or better; see check-contrast.mjs. */
+/* Shohoj Sheba design system. Every colour pair used for text is AA (4.5:1) or better; see check.mjs. */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap");
 
 :root {
@@ -153,6 +153,10 @@ img, svg { display: block; }
   .brand b { font-size: var(--t-sm); }
   .nav { display: none; }
   .menu-btn { display: inline-flex; margin-left: auto; }
+  .masthead.open .wrap { flex-wrap: wrap; padding-bottom: var(--s3); }
+  .masthead.open .brand { flex: 1 1 0; min-width: 0; } /* keep the menu button on the brand's row when wrapping */
+  .masthead.open .nav { display: flex; flex-direction: column; order: 1; width: 100%; }
+  .masthead.open .wrap > .btn:not(.menu-btn) { display: inline-flex; order: 1; width: 100%; }
   .brand small { display: none; }
   .tiles { grid-template-columns: 1fr 1fr; gap: var(--s3); }
   .tile { min-height: 168px; padding: var(--s4); }

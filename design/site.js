@@ -23,9 +23,12 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
 
 // Toolbar (text size, high contrast) and the service search. Modes live on <html> and persist per visitor.
 const root = document.documentElement;
-const saved = JSON.parse(localStorage.getItem('ss-mode') || '{}');
-const params = new URLSearchParams(location.search); // ?size=lg&hc=1 lets the export render a mode
-const mode = { size: params.get('size') || saved.size || 'md', hc: params.has('hc') ? params.get('hc') === '1' : !!saved.hc };
+const SIZES = ['sm', 'md', 'lg'];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('ss-mode')) || {}; } catch {} // blocked or corrupt storage: use defaults
+const params = new URLSearchParams(location.search); // ?size=lg&hc=1 lets the export render a mode, without saving it
+const pick = s => SIZES.includes(s) ? s : null;
+const mode = { size: pick(params.get('size')) || pick(saved.size) || 'md', hc: params.has('hc') ? params.get('hc') === '1' : !!saved.hc };
 
 function apply() {
   root.classList.toggle('text-sm', mode.size === 'sm');
@@ -33,15 +36,27 @@ function apply() {
   root.classList.toggle('hc', mode.hc);
   document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === mode.size)));
   document.querySelectorAll('[data-hc]').forEach(b => b.setAttribute('aria-pressed', String(mode.hc)));
-  localStorage.setItem('ss-mode', JSON.stringify(mode));
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-size],[data-hc]');
   if (!b) return;
   if (b.dataset.size) mode.size = b.dataset.size; else mode.hc = !mode.hc;
   apply();
+  try { localStorage.setItem('ss-mode', JSON.stringify(mode)); } catch {} // only a visitor's own choice is remembered
 });
 apply();
+
+// Phone-width menu: the button shows the nav and the BSP login, which CSS hides below 760px.
+const masthead = document.querySelector('.masthead');
+const menuBtn = masthead?.querySelector('.menu-btn');
+if (menuBtn) {
+  const setMenu = open => { masthead.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  masthead.querySelector('.nav').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && masthead.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+}
 
 // Search filters the service tiles as you type; the empty state names the query and offers the helpline.
 const form = document.querySelector('#service-search');
@@ -64,6 +79,7 @@ if (form) {
     status.textContent = q ? (shown ? `${shown.toLocaleString('bn-BD')}টি সেবা পাওয়া গেছে` : 'কোনো সেবা পাওয়া যায়নি') : '';
   };
   input.addEventListener('input', run);
+  if (params.get('q')) { input.value = params.get('q'); run(); } // ?q= from a suggestion chip or a no-JS submit
   form.addEventListener('submit', e => { e.preventDefault(); run(); document.querySelector('#services').scrollIntoView(); });
   document.querySelector('#search-clear')?.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
 }
