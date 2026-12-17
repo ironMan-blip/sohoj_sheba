@@ -22,7 +22,7 @@ The full plan, schedule and submission checklist are in [`shohoj-sheba-plan.html
 ## What was redesigned
 
 - **Home page** ([`design/home.html`](design/home.html)): search and 8 service tiles first, each with its real fee and time taken. The "যাচাই ও ফলাফল" lookups, which need no login, sit beside the search.
-- **Inner page: Smart card driving licence** ([`design/service.html`](design/service.html)): steps, document checklist, fee table, FAQ and a tap-to-call helpline. An amateur/professional switch changes the fee, the age limit and the documents. The frame also shows an error state ("বিএসপি সাড়া না দিলে").
+- **Inner page: Smart card driving licence** ([`design/service.html`](design/service.html)): steps, document checklist, fee table, FAQ, a tap-to-call helpline and an "এই পাতায়" (on this page) jump list. An amateur/professional switch changes the fee, the age limit and the documents. The frame also shows an error state ("বিএসপি সাড়া না দিলে").
 - **Accessibility bar on every page:** English, অ− অ অ+ (text size) and উচ্চ কনট্রাস্ট (high contrast). The modes are remembered between visits. The home frame has an inset with four states: high contrast, larger text, English and empty search.
 - **Bangla first:** Noto Sans Bengali, line height 1.65 so conjuncts are not clipped, and tiles tested with the longest real labels.
 
