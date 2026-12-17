@@ -85,7 +85,9 @@ if (form) {
     status.textContent = q ? (shown ? `${shown.toLocaleString('bn-BD')}টি সেবা পাওয়া গেছে` : 'কোনো সেবা পাওয়া যায়নি') : '';
   };
   input.addEventListener('input', run);
-  if (params.get('q')) { input.value = params.get('q'); run(); } // ?q= from a suggestion chip or a no-JS submit
+  // ?q= from a suggestion chip or a no-JS submit. Capped like the input's maxlength, since a crafted link's
+  // text is echoed in the empty state. shortcut: a cap limits a spoofed message, it does not stop one.
+  if (params.get('q')) { input.value = params.get('q').slice(0, input.maxLength); run(); }
   form.addEventListener('submit', e => { e.preventDefault(); run(); document.querySelector('#services').scrollIntoView(); });
   document.querySelector('#search-clear')?.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
 }

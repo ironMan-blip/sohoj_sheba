@@ -119,7 +119,7 @@ npx playwright install chromium
 brew install poppler
 ```
 
-The Noto Sans Bengali font loads from Google Fonts, so the export needs a network connection.
+The Noto Sans Bengali font is self-hosted in `design/fonts/` (SIL OFL 1.1), so the export works offline.
 
 To view the designs, open `design/home.html` or `design/service.html` in a browser. Add `?size=lg` or `?hc=1` to the URL to open a page in larger text or high contrast.
 

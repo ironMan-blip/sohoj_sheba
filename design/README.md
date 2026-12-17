@@ -15,7 +15,7 @@ Inner page: **Smart card driving licence** (`service.html`).
 | `check.mjs` | `npm run check` is the accessibility self-test. It checks text contrast of at least 4.5:1 on every visible text node, in normal and high-contrast mode, at 1440 and 360 widths. It also checks for 48px tap targets at 360 |
 | `audit/` | Screenshots of the live site's problems, taken 17 Dec 2026 |
 
-Setup: `npm install`, plus `brew install poppler` for `pdfunite`/`pdfinfo`. The Noto Sans Bengali font loads from Google Fonts, so export needs a network connection.
+Setup: `npm install`, plus `brew install poppler` for `pdfunite`/`pdfinfo`. The Noto Sans Bengali font is self-hosted in `design/fonts/`, so export works offline.
 
 ## Audit of brta.gov.bd (17 Dec 2026)
 

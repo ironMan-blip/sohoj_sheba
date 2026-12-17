@@ -25,7 +25,7 @@ for (const [name, file, width] of frames) {
   await page.goto(pathToFileURL(path.join(here, file)).href, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(() => document.fonts.check('16px "Noto Sans Bengali"', 'অ'));
-  if (!loaded) throw new Error(`${name}: Noto Sans Bengali did not load (offline?)`);
+  if (!loaded) throw new Error(`${name}: Noto Sans Bengali did not load (check design/fonts/)`);
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   await page.screenshot({ path: path.join(out, 'frames', `${name}.png`), fullPage: true });
   const pdf = path.join(out, `${name}.pdf`);
