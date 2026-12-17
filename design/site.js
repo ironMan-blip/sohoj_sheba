@@ -25,7 +25,7 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
 const root = document.documentElement;
 const SIZES = ['sm', 'md', 'lg'];
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem('ss-mode')) || {}; } catch {} // blocked or corrupt storage: use defaults
+try { const s = JSON.parse(localStorage.getItem('ss-mode')); if (s && typeof s === 'object') saved = s; } catch {} // blocked or corrupt storage: use defaults
 const params = new URLSearchParams(location.search); // ?size=lg&hc=1 lets the export render a mode, without saving it
 const pick = s => SIZES.includes(s) ? s : null;
 const mode = { size: pick(params.get('size')) || pick(saved.size) || 'md', hc: params.has('hc') ? params.get('hc') === '1' : saved.hc === true };
@@ -40,9 +40,11 @@ function apply() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-size],[data-hc]');
   if (!b) return;
-  if (b.dataset.size) mode.size = b.dataset.size; else mode.hc = !mode.hc;
+  // only the setting clicked is saved, so a mode forced by ?size= or ?hc= never sticks
+  const choice = b.dataset.size ? { size: (mode.size = b.dataset.size) } : { hc: (mode.hc = !mode.hc) };
   apply();
-  try { localStorage.setItem('ss-mode', JSON.stringify(mode)); } catch {} // only a visitor's own choice is remembered
+  try { localStorage.setItem('ss-mode', JSON.stringify({ ...saved, ...choice })); } catch {}
+  saved = { ...saved, ...choice };
 });
 apply();
 
@@ -65,8 +67,11 @@ if (form) {
   const tiles = [...document.querySelectorAll('#services .tiles > li')];
   const empty = document.querySelector('#search-empty');
   const status = document.querySelector('#search-status');
-  // NFC folds keyboard variants (য় as one or two code points); joiners some Bangla keyboards insert are dropped
-  const norm = s => s.normalize('NFC').replace(/[\u200c\u200d]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  // NFC folds keyboard variants (য় as one or two code points); joiners some Bangla keyboards insert are dropped;
+  // Bangla digits become ASCII and thousands commas go, so "4152", "৪১৫২" and "৪,১৫২" all match
+  const norm = s => s.normalize('NFC').replace(/[\u200c\u200d]/g, '')
+    .replace(/[০-৯]/g, d => d.charCodeAt(0) - 0x09e6).replace(/(\d),(?=\d)/g, '$1')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
   const run = () => {
     const q = norm(input.value);
     let shown = 0;
