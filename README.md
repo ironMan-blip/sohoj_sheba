@@ -63,6 +63,52 @@ The details, how the redesign answers each problem, and the content sources (wit
     └── shohoj-sheba-brta-redesign.pdf   The 4-page submission PDF
 ```
 
+## Class diagram
+
+The project has no real classes. Each box is a file, with its main data and functions.
+
+```mermaid
+classDiagram
+  class tokens_css {
+    colours, type scale, spacing
+    .text-sm / .text-lg
+    .hc (high contrast)
+  }
+  class site_js {
+    ICONS
+    mode: size, hc
+    apply()
+    search run()
+    kind switch()
+  }
+  class home_html {
+    search
+    8 service tiles
+    lookups
+  }
+  class service_html {
+    steps, documents, fees
+    FAQ, helpline
+    amateur/professional switch
+  }
+  class export_mjs {
+    render 4 frames to PNG
+    join into 4-page PDF
+  }
+  class check_mjs {
+    contrast >= 4.5:1
+    tap target >= 48px
+  }
+  home_html --> tokens_css : styles
+  home_html --> site_js : script
+  service_html --> tokens_css : styles
+  service_html --> site_js : script
+  export_mjs ..> home_html : renders
+  export_mjs ..> service_html : renders
+  check_mjs ..> home_html : tests
+  check_mjs ..> service_html : tests
+```
+
 ## Setup
 
 Needs Node.js and, for the export, poppler (`pdfunite`, `pdfinfo`).
