@@ -28,7 +28,7 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem('ss-mode')) || {}; } catch {} // blocked or corrupt storage: use defaults
 const params = new URLSearchParams(location.search); // ?size=lg&hc=1 lets the export render a mode, without saving it
 const pick = s => SIZES.includes(s) ? s : null;
-const mode = { size: pick(params.get('size')) || pick(saved.size) || 'md', hc: params.has('hc') ? params.get('hc') === '1' : !!saved.hc };
+const mode = { size: pick(params.get('size')) || pick(saved.size) || 'md', hc: params.has('hc') ? params.get('hc') === '1' : saved.hc === true };
 
 function apply() {
   root.classList.toggle('text-sm', mode.size === 'sm');
@@ -65,7 +65,8 @@ if (form) {
   const tiles = [...document.querySelectorAll('#services .tiles > li')];
   const empty = document.querySelector('#search-empty');
   const status = document.querySelector('#search-status');
-  const norm = s => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  // NFC folds keyboard variants (য় as one or two code points); joiners some Bangla keyboards insert are dropped
+  const norm = s => s.normalize('NFC').replace(/[\u200c\u200d]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   const run = () => {
     const q = norm(input.value);
     let shown = 0;
