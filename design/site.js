@@ -31,6 +31,9 @@ const pick = s => SIZES.includes(s) ? s : null;
 const mode = { size: pick(params.get('size')) || pick(saved.size) || 'md', hc: params.has('hc') ? params.get('hc') === '1' : saved.hc === true };
 
 function apply() {
+  // a mode switch repaints every colour at once: skip the hover transitions for that frame, so nothing fades
+  root.classList.add('no-anim');
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
   root.classList.toggle('text-sm', mode.size === 'sm');
   root.classList.toggle('text-lg', mode.size === 'lg');
   root.classList.toggle('hc', mode.hc);
