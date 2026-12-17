@@ -18,18 +18,20 @@
   ul { margin: 4px 0; padding-left: 20px; }
   li { margin: 2px 0; }
   .muted { color: #666; font-size: 9pt; }
+  p.muted { break-after: avoid; }
+  ul.muted { break-inside: avoid; }
 </style>
 </head>
 <body>
 
 <h1>Shohoj Sheba <span class="bn">(সহজ সেবা)</span></h1>
-<p class="sub"><em>Government services, one tap away.</em> Plan for the a2i UI Design Challenge Competition. Prepared 15 Dec 2026.</p>
+<p class="sub"><em>Government services, one tap away.</em> Plan for the a2i UI Design Challenge Competition. Solo entry. Updated 17 Dec 2026.</p>
 
 <h2>1. The challenge</h2>
 <ul>
   <li><b>Organizer:</b> Aspire to Innovate (a2i). Link: challenge.gov.bd/challenges/uichallenge. Entry is free.</li>
   <li><b>Submissions:</b> opened 7 Dec 2026. <b>Deadline: 31 Dec 2026.</b></li>
-  <li><b>Who can enter:</b> current students at a recognised Bangladeshi university, or freelancers registered at freelancers.gov.bd. You can enter alone or as a team. <b>A team has at most 3 members</b>, and every member must meet this rule. The team leader registers and adds the other members in the submission form.</li>
+  <li><b>Who can enter:</b> current students at a recognised Bangladeshi university, or freelancers registered at freelancers.gov.bd. You can enter alone or as a team of up to 3. <b>This is a solo entry.</b></li>
   <li><b>Task:</b> redesign <b>any existing Bangladesh government website</b>. No specific site is set.</li>
   <li><b>What to submit:</b>
     <ul>
@@ -43,8 +45,6 @@
   <li><b>Contact:</b> innovation@a2i.gov.bd. Sunday to Thursday, 9:00 am to 5:00 pm.</li>
 </ul>
 
-<div class="warn"><b>Team size rule: at most 3 members.</b> The page states this twice: under "Who can apply" and in FAQ #3. With 4 people, the recommended setup is <b>two teams of 2</b>, each redesigning a <b>different</b> site. The other option is one team of 3, with the fourth person entering alone. Each design must be the team's own work, and an unregistered designer could get an entry disqualified. If you are unsure, email a2i before 29 Dec.</div>
-
 <h2>2. Strategy</h2>
 <ul>
   <li><b>Pick a site with many services and an old, cluttered UI.</b> Examples: BRTA (driving licence, vehicle registration), land.gov.bd (land records), or a district portal on the national portal template. Avoid sites that are already clean, such as e-Passport.</li>
@@ -52,56 +52,64 @@
   <li><b>Show accessibility in the design:</b>
     <ul>
       <li>Bangla/English toggle, text-size control (A− A A+), high-contrast toggle.</li>
-      <li>Text contrast of at least 4.5:1, tap targets of at least 44px, visible focus states, icons with text labels.</li>
+      <li>Text contrast of at least 4.5:1, tap targets of at least 48px, visible focus states, icons with text labels.</li>
       <li>A Bangla font that reads well, such as Noto Sans Bengali or Hind Siliguri.</li>
     </ul>
   </li>
   <li><b>Use tiles for services.</b> Put a large search box and the top 6–8 services as tiles above the fold.</li>
 </ul>
 
-<h2>3. Teams and roles</h2>
-<table>
-  <tr><th>Person</th><th>Team</th><th>Role</th><th>Owns</th></tr>
-  <tr><td><b>P1</b></td><td>A (e.g. BRTA)</td><td>Team leader, research and accessibility</td><td>Audit of the current site, structure and wireframes, Bangla/English content, accessibility checks, <b>inner page</b> (desktop and mobile), registration and submission</td></tr>
-  <tr><td><b>P2</b></td><td>A</td><td>Visual design lead</td><td>Design system (colours, type, cards, tiles), <b>homepage</b> (desktop and mobile), 4-page PDF export</td></tr>
-  <tr><td><b>P3</b></td><td>B (e.g. land.gov.bd)</td><td>Team leader, research and accessibility</td><td>Same as P1, for site B</td></tr>
-  <tr><td><b>P4</b></td><td>B</td><td>Visual design lead</td><td>Same as P2, for site B</td></tr>
-</table>
-<p><b>Across both teams:</b></p>
+<div class="warn"><b>Solo entry.</b> You are leader, designer, writer and tester. Nobody else can submit for you, so plan to submit on 29 Dec and keep 30–31 Dec spare.</div>
+
+<h2>3. Do today (Thu 17 Dec)</h2>
 <ul>
-  <li>P1 and P3 test each other's team's designs.</li>
-  <li>P2 and P4 share methods, such as contrast checks and the Bangla type scale, but not design files. Each team keeps its own colours and look.</li>
+  <li>Check you are eligible: a current student ID, or a freelancers.gov.bd registration. If you need to register as a freelancer, start now, because it may need to be checked.</li>
+  <li>Register on challenge.gov.bd. Save the login, and check that your mobile number and email work.</li>
+  <li>Email a2i (innovation@a2i.gov.bd). Their next working day is Sun 20 Dec. Ask: what time does the deadline close on the 31st? Can you change an entry after you submit it? Can you add extra frames or a prototype to show accessibility states? Is there a file size limit?</li>
+  <li>Set up the Figma Education plan, which is free for students, so you don't hit the free plan's page and file limits.</li>
 </ul>
 
-<h2>4. Schedule (15–29 Dec)</h2>
+<h2>4. Schedule (17–29 Dec)</h2>
 <table>
-  <tr><th style="width:16%">Dates</th><th>P1 / P3 (research and content)</th><th>P2 / P4 (visual)</th></tr>
-  <tr><td>Dec 15–16</td><td>Confirm eligibility. Register as team leader. Audit the site and list 5–10 problems with screenshots.</td><td>Collect visual references. Set up the Figma file and pages.</td></tr>
-  <tr><td>Dec 17–18</td><td>Pick the top 6–8 services. Plan the navigation. Wireframe all 4 frames.</td><td>Design system: colours checked for contrast, Bangla/English type scale, spacing, components.</td></tr>
-  <tr><td>Dec 19–20</td><td>Write real Bangla/English content for both pages.</td><td>Build the components with Auto Layout: tiles, cards, search, header, footer, accessibility bar.</td></tr>
-  <tr><td>Dec 21–24</td><td><b>Inner page, desktop</b></td><td><b>Homepage, desktop</b></td></tr>
-  <tr><td>Dec 25–26</td><td><b>Inner page, mobile</b></td><td><b>Homepage, mobile</b></td></tr>
-  <tr><td>Dec 27</td><td>Cross-team testing: P1 tests Team B, P3 tests Team A. Accessibility pass on your own team's design.</td><td>Fix the problems found in testing.</td></tr>
-  <tr><td>Dec 28</td><td>Fill in the submission form with member details. Check the Figma link in a private browser window.</td><td>Final polish. Export the 4-page PDF and check it.</td></tr>
-  <tr><td><b>Dec 29</b></td><td><b>Submit</b> (team leader)</td><td>Review the submission before it goes in</td></tr>
-  <tr><td>Dec 30–31</td><td colspan="2">Spare days only. Gov portals can slow down near a deadline.</td></tr>
+  <tr><th style="width:16%">Dates</th><th>Work</th></tr>
+  <tr><td>Dec 17–18</td><td>Pick the site and audit it (5–10 problems, with screenshots). Choose the top 6–8 services. Wireframe all 4 frames.</td></tr>
+  <tr><td>Dec 19–20</td><td>Design system. Check colours for contrast. Set a Bangla/English type scale. Build the components with Auto Layout: tiles, cards, search, header, footer, accessibility bar.</td></tr>
+  <tr><td>Dec 21–23</td><td><b>Homepage, desktop</b></td></tr>
+  <tr><td>Dec 24–25</td><td><b>Inner page (a service page), desktop</b></td></tr>
+  <tr><td>Dec 26–27</td><td><b>Both mobile frames</b>, built from the desktop components.</td></tr>
+  <tr><td>Dec 28</td><td>Accessibility self-test. Ask one outside person to try the designs. Export the 4-page PDF and check it.</td></tr>
+  <tr><td><b>Dec 29</b></td><td><b>Submit.</b></td></tr>
+  <tr><td>Dec 30–31</td><td>Spare days only. Gov portals can slow down near a deadline.</td></tr>
 </table>
+<p><b>If you are 1 day behind by 23 Dec:</b> make the mobile frames simpler, but don't drop accessibility.</p>
 
-<h2>5. Checklist before you submit</h2>
+<h2>5. Edge cases to handle in the designs</h2>
+<ul>
+  <li>Bangla is the main language. Test tiles and buttons with the longest real Bangla label. Give the text enough line height so joined letters are not cut off.</li>
+  <li>Mobile frame: 360 wide, which is common for Android in Bangladesh. Make tap targets at least 48px.</li>
+  <li>Accessibility states (high contrast, A+ text, English): show them in a small inset on the same frame, unless a2i allows extra frames.</li>
+  <li>Copy real fees and documents from the live site, and note the date you checked them. Use no placeholder text.</li>
+  <li>Plan for empty search results, long service names and an error state on the service page.</li>
+</ul>
+
+<h2>6. Checklist before you submit</h2>
 <ul>
   <li>☐ Valid mobile number and email in the form. Without them the entry is rejected.</li>
-  <li>☐ All work is the team's own original design. Use real content from the site, not placeholder text.</li>
-  <li>☐ The Figma file is editable, and the link is set to "Anyone with the link – Can view". Test it in a private browser window.</li>
-  <li>☐ The PDF has exactly 4 pages, and all text is readable.</li>
-  <li>☐ Every member's details are in the submission form.</li>
-  <li>☐ Student IDs or freelancer IDs are ready, in case winners are checked.</li>
+  <li>☐ All work is your own original design, with real content from the site.</li>
+  <li>☐ The PDF has exactly 4 pages, one frame per page, and all text is readable. Size the page to fit the frame, or split a tall mobile frame into 2 columns on one page.</li>
+  <li>☐ The PDF file size is small. Compress images, and test an upload early if you can.</li>
+  <li>☐ The Figma link is set to "Anyone with the link – Can view". Test it in a private browser window. Layers stay editable, not flattened.</li>
+  <li>☐ Take a screenshot of the filled form. Keep a copy of the PDF and the Figma version.</li>
+  <li>☐ Your student ID or freelancer ID is ready, in case winners are checked.</li>
 </ul>
 
-<p class="muted">Open questions:</p>
+<p class="muted">Open questions (ask a2i today):</p>
 <ul class="muted">
   <li>The exact time of the deadline on 31 Dec is not stated, so plan to submit by 29 Dec.</li>
-  <li>The rules don't say whether two teams from the same group may each submit. Confirm with a2i if you are unsure.</li>
-  <li>BRTA and land.gov.bd are only examples; each team picks its own site.</li>
+  <li>Whether an entry can be changed after you submit it. Assume it can't.</li>
+  <li>Whether extra frames or a prototype are allowed to show accessibility states.</li>
+  <li>Whether there is a file size limit for the PDF.</li>
+  <li>You have no backup person. If you are sick, 30–31 Dec are your only margin.</li>
 </ul>
 
 </body>
