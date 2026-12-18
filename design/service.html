@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>স্মার্ট কার্ড ড্রাইভিং লাইসেন্স | বিআরটিএ</title>
+<link rel="preload" href="fonts/noto-sans-bengali-bengali.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .top { background: var(--canvas); }
+  .hc .top { border-bottom: 1px solid #fff; }
+  .crumbs { padding-top: var(--s5); font-size: var(--t-xs); color: var(--ink-soft); }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0; padding: 0; }
+  .crumbs li + li::before { content: "›"; margin-right: var(--s2); }
+  .crumbs a { display: inline-flex; min-height: 32px; align-items: center; }
+
+  .intro { padding-block: var(--s4) var(--s6); }
+  .intro .lede { font-size: var(--t-md); color: var(--ink-soft); margin: var(--s3) 0 var(--s5); max-width: 56ch; }
+  .switch { display: inline-flex; background: var(--ground); border: 1px solid var(--edge); border-radius: var(--pill); padding: var(--s1); gap: var(--s1); margin-bottom: var(--s4); }
+  .switch button { min-height: 44px; padding: 0 var(--s6); border: 0; border-radius: var(--pill); background: transparent; font: 600 var(--t-sm) var(--font); color: var(--ink); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .switch button:hover { background: var(--surface); }
+  .switch [aria-pressed="true"], .switch [aria-pressed="true"]:hover { background: var(--brand); color: var(--brand-ink); }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin: 0 0 var(--s5); }
+  .facts > div { padding: var(--s4) var(--s5); background: var(--ground); border: 1px solid var(--edge); border-radius: var(--radius); }
+  .facts > div:first-child { background: var(--brand); color: var(--brand-ink); }
+  .facts > div:first-child dt, .facts > div:first-child small { color: inherit; }
+  .facts dt { font-size: var(--t-xs); color: var(--ink-soft); }
+  .facts dd { margin: var(--s1) 0 0; font-size: var(--t-xl); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  .facts dd small { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--ink-soft); margin-top: var(--s1); letter-spacing: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; }
+  .cta .btn { min-height: 56px; padding: 0 var(--s6); font-size: var(--t-md); }
+  .cta .note { font-size: var(--t-xs); color: var(--ink-soft); display: inline-flex; gap: var(--s2); align-items: center; }
+  .cta .note svg { color: var(--brand); flex: none; }
+  .jump { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s6); }
+  .jump h2 { font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft); margin-right: var(--s2); }
+  .jump ol { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; margin: 0; padding: 0; }
+  .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border-radius: var(--pill); background: var(--ground); border: 1px solid var(--edge); color: var(--ink); text-decoration: none; font-size: var(--t-xs); font-weight: 500; transition: background-color .2s var(--ease); }
+  .jump a:hover { background: var(--surface-2); }
+
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: var(--s8); align-items: start; padding-top: var(--s8); }
+  .block { scroll-margin-top: var(--s5); }
+  .block + .block { margin-top: var(--s8); }
+  .block > h2 { margin-bottom: var(--s5); }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: var(--s4); padding-bottom: var(--s6); position: relative; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { content: counter(step, bengali); width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: var(--t-md); }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 52px; bottom: 8px; width: 2px; background: var(--surface-2); }
+  .hc .steps li:not(:last-child)::after { background: #fff; }
+  .steps h3 { padding-top: 6px; }
+  .steps p { margin-top: var(--s1); max-width: 62ch; }
+  .steps .where { display: inline-flex; font-size: var(--t-xs); color: var(--ink-soft); margin-top: var(--s2); padding: 2px var(--s3); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--pill); }
+
+  .docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .docs li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s3); align-items: start; padding: var(--s4); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); }
+  .docs li.ok { background: var(--ok-bg); }
+  .docs .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--ground); color: var(--brand); display: grid; place-items: center; }
+  .hc .docs .ic { outline: 1px solid var(--brand); }
+  .docs li > span:last-child { font-weight: 600; padding-top: 6px; }
+  .docs small { display: block; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 400; }
+
+  .table { overflow: hidden; background: var(--ground); border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: var(--s4) var(--s5); vertical-align: top; }
+  thead th { background: var(--surface); color: var(--ink); font-size: var(--t-xs); font-weight: 600; }
+  thead th:last-child { text-align: right; }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  tbody tr:hover { background: var(--canvas); }
+  tbody td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .src { font-size: var(--t-xs); color: var(--ink-soft); margin-top: var(--s3); max-width: 70ch; }
+  .pay { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s4); }
+  .pay b { font-size: var(--t-xs); font-weight: 600; margin-right: var(--s1); }
+  .pay span { background: var(--surface); border: 1px solid var(--edge); padding: 2px var(--s3); border-radius: var(--pill); font-size: var(--t-xs); }
+
+  .faq { display: grid; gap: var(--s2); }
+  details { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); overflow: hidden; }
+  summary { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3) var(--s5); font-weight: 600; cursor: pointer; list-style: none; transition: background-color .2s var(--ease); }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--surface-2); }
+  summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: translateY(-3px) rotate(45deg); transition: transform .2s var(--ease); }
+  details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  details p { padding: 0 var(--s5) var(--s5); max-width: 70ch; }
+
+  .side { display: grid; gap: var(--s3); } /* not sticky: at 896px+ tall it ran off laptop screens, hiding its last panel */
+  .side .panel { padding: var(--s5); }
+  .side h2 { font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft); margin-bottom: var(--s2); }
+  .side .help h2 { color: inherit; }
+  .side .tel { font-size: var(--t-xl); font-weight: 700; color: inherit; text-decoration: none; display: inline-flex; gap: var(--s2); align-items: center; min-height: var(--target); }
+  .hc .side .tel { color: #ffe600; }
+  .side .tel:hover { text-decoration: underline; }
+  .side p { font-size: var(--t-xs); }
+  .side .btn { width: 100%; margin-top: var(--s4); }
+  .side .help .btn { background: var(--ground); color: var(--brand-deep); border-color: var(--ground); }
+  .side .help .btn:hover { background: var(--surface); border-color: var(--surface); }
+  .hc .side .help .btn { background: #000; color: #ffe600; border-color: #ffe600; }
+  .forms ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+  .forms a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 40px; font-size: var(--t-xs); font-weight: 500; }
+  .forms svg { color: var(--brand); flex: none; }
+  .state { padding-top: var(--s3); }
+  .state .alert { padding: var(--s4); }
+  .state .alert p { font-size: var(--t-xs); margin-top: var(--s1); }
+  .state .alert .btn { margin-top: var(--s3); width: auto; padding: 0 var(--s4); }
+
+  @media (max-width: 760px) {
+    .intro { padding-bottom: var(--s5); }
+    .intro .lede { font-size: var(--t-sm); }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts > div { padding: var(--s3) var(--s4); }
+    .facts dd { font-size: var(--t-md); }
+    .layout { grid-template-columns: 1fr; gap: var(--s7); padding-top: var(--s7); }
+    .docs { grid-template-columns: 1fr; }
+    .block + .block { margin-top: var(--s7); }
+    .cta .btn { width: 100%; font-size: var(--t-sm); padding: 0 var(--s4); }
+    .jump { margin-top: var(--s5); }
+    .jump h2 { width: 100%; }
+    .switch { display: flex; }
+    .switch button { flex: 1; padding: 0 var(--s2); min-height: var(--target); }
+    th, td { padding: var(--s3); }
+    summary { padding: var(--s3) var(--s4); }
+    details p { padding: 0 var(--s4) var(--s4); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">মূল অংশে যান</a>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="gov">গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ওয়েবসাইট</span>
+    <div class="tools" role="group" aria-label="দেখার সুবিধা">
+      <a href="home.html#en" lang="en" hreflang="en">English</a>
+      <div class="group" role="group" aria-label="লেখার আকার">
+        <button type="button" data-size="sm" aria-label="লেখা ছোট করুন">অ−</button>
+        <button type="button" data-size="md" aria-label="লেখা স্বাভাবিক">অ</button>
+        <button type="button" data-size="lg" aria-label="লেখা বড় করুন">অ+</button>
+      </div>
+      <button type="button" data-hc><span class="long">উচ্চ&nbsp;</span>কনট্রাস্ট</button>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="home.html" aria-label="বিআরটিএ হোম">
+      <span class="mark" aria-hidden="true"><span></span></span>
+      <span><b>বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ</b><small>বিআরটিএ · সড়ক পরিবহন ও মহাসড়ক বিভাগ</small></span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="প্রধান">
+      <a href="home.html#services" aria-current="true">সেবাসমূহ</a>
+      <a href="home.html#check">যাচাই ও ফলাফল</a>
+      <a href="home.html#notices">নোটিশ</a>
+      <a href="home.html#help">যোগাযোগ</a>
+    </nav>
+    <a class="btn" href="https://bsp.brta.gov.bd/login">বিএসপিতে লগইন</a>
+    <button class="btn ghost menu-btn" type="button" aria-label="মেনু" aria-expanded="false" aria-controls="main-nav"><svg width="24" height="24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="top">
+  <nav class="crumbs wrap" aria-label="আপনি এখানে">
+    <ol><li><a href="home.html">হোম</a></li><li><a href="home.html#services">সেবাসমূহ</a></li><li aria-current="page">স্মার্ট কার্ড ড্রাইভিং লাইসেন্স</li></ol>
+  </nav>
+
+  <section class="intro wrap">
+    <h1>স্মার্ট কার্ড ড্রাইভিং লাইসেন্স</h1>
+    <p class="lede">আগে শিক্ষানবিশ লাইসেন্স, তারপর পরীক্ষা, তারপর কার্ড। পুরো আবেদন বিআরটিএ সার্ভিস পোর্টালে (বিএসপি), ফি অনলাইনে।</p>
+
+    <div class="switch" role="group" aria-label="লাইসেন্সের ধরন">
+      <button type="button" data-kind="amateur" aria-pressed="true">অপেশাদার</button>
+      <button type="button" data-kind="pro" aria-pressed="false">পেশাদার</button>
+    </div>
+
+    <dl class="facts card num">
+      <div><dt>কার্ডের ফি</dt>
+        <dd data-for="amateur">৳৪,৪৯৭<small>মেয়াদ ১০ বছর</small></dd>
+        <dd data-for="pro" hidden>৳২,৭৭২<small>মেয়াদ ৫ বছর</small></dd></div>
+      <div><dt>শিক্ষানবিশ লাইসেন্স</dt><dd>৳৫১৮<small>দুই ধরনের গাড়ি হলে ৳৭৪৮</small></dd></div>
+      <div><dt>ন্যূনতম বয়স</dt>
+        <dd data-for="amateur">১৮ বছর<small>ন্যূনতম ৮ম শ্রেণি পাস</small></dd>
+        <dd data-for="pro" hidden>২১ বছর<small>ন্যূনতম ৮ম শ্রেণি পাস</small></dd></div>
+      <div><dt>কার্ড হাতে পাবেন</dt><dd>১৫–২০ কর্মদিবস<small>ফি দেওয়ার পর, ডাকে</small></dd></div>
+    </dl>
+
+    <div class="cta">
+      <a class="btn" href="https://bsp.brta.gov.bd/">বিএসপিতে আবেদন শুরু করুন <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <span class="note"><svg width="18" height="18" aria-hidden="true"><use href="#i-card"/></svg>লাগবে: নিজের জাতীয় পরিচয়পত্র ও তার সাথে নিবন্ধিত মোবাইল নম্বর</span>
+    </div>
+
+    <nav class="jump" aria-labelledby="toc-h">
+      <h2 id="toc-h">এই পাতায়:</h2>
+      <ol><li><a href="#steps">ধাপে ধাপে</a></li><li><a href="#docs">যা যা লাগবে</a></li><li><a href="#fee">সব ফি</a></li><li><a href="#faq">প্রশ্ন ও উত্তর</a></li></ol>
+    </nav>
+  </section>
+  </div>
+
+  <div class="wrap layout">
+    <div>
+      <section class="block" id="steps" aria-labelledby="steps-h">
+        <h2 id="steps-h">ধাপে ধাপে</h2>
+        <ol class="steps">
+          <li><div><h3>বিএসপিতে অ্যাকাউন্ট খুলুন</h3><p>নিজের এনআইডি দিয়ে অ্যাকাউন্ট খুলুন। প্রোফাইলে বিভাগ, জেলা ও থানা দিন; এ থেকেই ঠিক হয় কোন সার্কেল অফিস আবেদনটি দেখবে।</p><p class="where">অনলাইনে · bsp.brta.gov.bd</p></div></li>
+          <li><div><h3>শিক্ষানবিশ লাইসেন্সের আবেদন ও ফি</h3><p>কাগজপত্র আপলোড করে ফি দিন: এক ধরনের গাড়ি ৳৫১৮, দুই ধরন (যেমন কার ও মোটরসাইকেল) ৳৭৪৮।</p><p class="where">অনলাইনে · ১ কর্মদিবস</p></div></li>
+          <li><div><h3>পরীক্ষা ও বায়োমেট্রিক</h3><p>নির্ধারিত দিনে শিক্ষানবিশ লাইসেন্স নিয়ে পরীক্ষা কেন্দ্রে যান। লিখিত, মৌখিক ও ব্যবহারিক পরীক্ষা; একই দিনে বায়োমেট্রিক তথ্য নেওয়া হয়। আঙুলের ছাপ এনআইডির সাথে মিললে তবেই পরীক্ষা।</p><p class="where">নিজে উপস্থিত হয়ে · পরীক্ষা কেন্দ্র</p></div></li>
+          <li><div><h3>ফল আসে এসএমএসে</h3><p>১ কর্মদিবসের মধ্যে ফল অনলাইনে ও এসএমএসে জানানো হয়। ফেল করলে ৳২৩০ দিয়ে আবার পরীক্ষার তারিখ নিন।</p><p class="where">অনলাইনে · ১ কর্মদিবস</p></div></li>
+          <li><div><h3>কার্ডের ফি দিন</h3><p data-for="amateur">বিএসপি অ্যাকাউন্ট থেকে ৳৪,৪৯৭ ও ডাক খরচ ৳৬০ দিন। ব্যাংকের কাউন্টারে এই ফি নেওয়া হয় না।</p><p data-for="pro" hidden>ডোপ টেস্ট রিপোর্ট আপলোড করে ৳২,৭৭২ ও ডাক খরচ ৳৬০ দিন। ব্যাংকের কাউন্টারে এই ফি নেওয়া হয় না।</p><p class="where">অনলাইনে</p></div></li>
+          <li><div><h3>অস্থায়ী স্লিপ নিয়ে গাড়ি চালান</h3><p>অনুমোদনের পর বিএসপি থেকে অস্থায়ী অনুমতিপত্র প্রিন্ট করে ল্যামিনেট করুন। স্মার্ট কার্ড ১৫–২০ কর্মদিবসে ডাকে ঠিকানায় আসবে।</p><p class="where">ডাকযোগে</p></div></li>
+        </ol>
+      </section>
+
+      <section class="block" id="docs" aria-labelledby="docs-h">
+        <h2 id="docs-h">যা যা লাগবে</h2>
+        <ul class="docs">
+          <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span>আবেদনকারীর ছবি<small>সর্বোচ্চ ১৫০ কেবি</small></span></li>
+          <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span>মেডিকেল সার্টিফিকেট<small>রেজিস্টার্ড ডাক্তারের দেওয়া, বিআরটিএর ফরমে, সর্বোচ্চ ৬০০ কেবি</small></span></li>
+          <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span>জাতীয় পরিচয়পত্রের স্ক্যান<small>সর্বোচ্চ ৬০০ কেবি</small></span></li>
+          <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span>শিক্ষাগত যোগ্যতার সনদ<small>ন্যূনতম ৮ম শ্রেণি, সর্বোচ্চ ৬০০ কেবি</small></span></li>
+          <li><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span>ইউটিলিটি বিলের স্ক্যান<small>শুধু বর্তমান ঠিকানা এনআইডির ঠিকানা থেকে আলাদা হলে</small></span></li>
+          <li data-for="pro" hidden><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg></span><span>ডোপ টেস্ট রিপোর্ট<small>শুধু পেশাদার লাইসেন্সের জন্য</small></span></li>
+          <li class="ok"><span class="ic"><svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></span><span>পুলিশ ভেরিফিকেশন লাগে না<small>বর্তমান নিয়মে প্রযোজ্য নয়</small></span></li>
+        </ul>
+      </section>
+
+      <section class="block" id="fee" aria-labelledby="fee-h">
+        <h2 id="fee-h">সব ফি এক নজরে</h2>
+        <div class="card table">
+        <table class="num">
+          <caption class="visually-hidden">ড্রাইভিং লাইসেন্সের ফি, টাকায়</caption>
+          <thead><tr><th scope="col">কিসের জন্য</th><th scope="col">ফি</th></tr></thead>
+          <tbody>
+            <tr><td>শিক্ষানবিশ লাইসেন্স, এক ধরনের গাড়ি (মোটরসাইকেল, থ্রি-হুইলার বা হালকা গাড়ি)</td><td>৳৫১৮</td></tr>
+            <tr><td>শিক্ষানবিশ লাইসেন্স, দুই ধরনের গাড়ি</td><td>৳৭৪৮</td></tr>
+            <tr><td>ফেল করলে আবার পরীক্ষা</td><td>৳২৩০</td></tr>
+            <tr><td>স্মার্ট কার্ড, অপেশাদার (১০ বছর)</td><td>৳৪,৪৯৭</td></tr>
+            <tr><td>স্মার্ট কার্ড, পেশাদার (৫ বছর)</td><td>৳২,৭৭২</td></tr>
+            <tr><td>ডাক খরচ, কার্ড পাঠানোর জন্য</td><td>৳৬০</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="src">তথ্যসূত্র: brta.gov.bd, “ড্রাইভিং লাইসেন্স পাওয়ার প্রক্রিয়া” (হালনাগাদ ৩০ জুন ২০২৬) ও সিটিজেন চার্টার। যাচাই ১৭ ডিসেম্বর ২০২৬। অনলাইন পেমেন্ট গেটওয়ে চার্জ আলাদা।</p>
+        <div class="pay"><b>ফি দেওয়া যায়:</b><span>বিকাশ</span><span>রকেট</span><span>ভিসা</span><span>মাস্টারকার্ড</span><span>অ্যামেক্স</span><span>নেক্সাস</span></div>
+      </section>
+
+      <section class="block" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">প্রায়ই যা জানতে চান</h2>
+        <div class="faq">
+        <details open><summary>কার্ড আসার আগে কি গাড়ি চালাতে পারব?</summary><p>হ্যাঁ। অনুমোদনের পর বিএসপি থেকে প্রিন্ট করা অস্থায়ী অনুমতিপত্র ল্যামিনেট করে সাথে রাখুন। কার্ড না আসা পর্যন্ত এটিই চলবে।</p></details>
+        <details><summary>শিক্ষানবিশ লাইসেন্সের মেয়াদ কত দিন?</summary><p>ইস্যুর তারিখ থেকে ছয় মাস। মেয়াদ শেষ হলে আবার ৳৫১৮ (দুই ধরন হলে ৳৭৪৮) দিয়ে নবায়ন করতে হয়।</p></details>
+        <details><summary>বিদেশি নাগরিক হলে কীভাবে আবেদন করব?</summary><p>বাংলাদেশি এনআইডি না থাকায় বিএসপি অ্যাকাউন্ট খোলা যায় না। সংশ্লিষ্ট সার্কেল অফিসে পাসপোর্ট ও ওয়ার্ক পারমিট নিয়ে যোগাযোগ করুন।</p></details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="সাহায্য">
+      <div class="panel card help">
+        <h2>প্রশ্ন থাকলে</h2>
+        <a class="tel num" href="tel:16107"><svg width="28" height="28" aria-hidden="true"><use href="#i-phone"/></svg>১৬১০৭</a>
+        <p>বিএসপি সাপোর্ট সেন্টার, অফিস চলাকালীন</p>
+        <a class="btn ghost" href="https://brta.gov.bd/pages/office-contents/6922d89b933eb65569df91f8"><svg width="20" height="20" aria-hidden="true"><use href="#i-pin"/></svg>সার্কেল অফিস খুঁজুন</a>
+      </div>
+      <div class="panel card forms">
+        <h2>ফরম ও সহায়িকা</h2>
+        <ul><li><a href="https://brta.gov.bd/pages/forms/6922da27933eb65569e02c54"><svg width="18" height="18" aria-hidden="true"><use href="#i-doc"/></svg>মেডিকেল সার্টিফিকেটের ফরম</a></li><li><a href="https://brta.gov.bd/pages/static-pages/6922dc22933eb65569e0e949"><svg width="18" height="18" aria-hidden="true"><use href="#i-doc"/></svg>পরীক্ষার নমুনা প্রশ্নোত্তর</a></li></ul>
+      </div>
+      <div class="state">
+        <h2>বিএসপি সাড়া না দিলে</h2>
+        <div class="alert">
+          <svg width="24" height="24" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><b>বিএসপি এখন খোলা যাচ্ছে না</b><p>কয়েক মিনিট পর আবার চেষ্টা করুন। টাকা কেটে গিয়ে থাকলে আবার দেবেন না: আগে <a href="https://brta.cnsbd.com/">ফি জমা যাচাই করুন</a> বা ১৬১০৭ নম্বরে ফোন করুন।</p><a class="btn" href="https://bsp.brta.gov.bd/">আবার চেষ্টা করুন</a></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div><p class="big">বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ</p><p>নিরাপদ, সুশৃঙ্খল ও পরিবেশবান্ধব সড়ক পরিবহন</p></div>
+      <div><b>সেবা</b><ul><li><a href="https://bsp.brta.gov.bd/">বিআরটিএ সার্ভিস পোর্টাল</a></li><li><a href="https://bsp.brta.gov.bd/feeCalculator">ফি ক্যালকুলেটর</a></li><li><a href="https://bsp.brta.gov.bd/bankList">ব্যাংকের তালিকা</a></li></ul></div>
+      <div><b>তথ্য</b><ul><li><a href="https://brta.gov.bd/pages/office-citizen-charters/6922d8a2933eb65569df9729">সিটিজেন চার্টার</a></li><li><a href="https://brta.gov.bd/pages/legislative-informations">আইন ও বিধিমালা</a></li><li><a href="https://brta.gov.bd/pages/notices">নোটিশ</a></li></ul></div>
+      <div><b>সাহায্য</b><ul><li><a href="tel:16107">কল সেন্টার ১৬১০৭</a></li><li><a href="https://grs.gov.bd/">অভিযোগ (জিআরএস)</a></li><li><a href="tel:333">সরকারি তথ্য ৩৩৩</a></li></ul></div>
+    </div>
+    <div class="fine"><span>পরিকল্পনা ও বাস্তবায়ন: মন্ত্রিপরিষদ বিভাগ, এটুআই, বিসিসি, ডিওআইসিটি ও বেসিস</span><span class="num">শেষ হালনাগাদ: ১৭ ডিসেম্বর ২০২৬</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
