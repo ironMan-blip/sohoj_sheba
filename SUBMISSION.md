@@ -39,8 +39,8 @@ Shohoj Sheba puts BRTA's citizen services first. The homepage opens with search 
 - [x] PDF has exactly 4 pages, Bangla font embedded, 2.6 MB (checked 18 Dec)
 - [x] Accessibility self-test passes: 16/16 (checked 18 Dec)
 - [x] Figma link is "Anyone, can view" (checked 17 Dec)
-- [ ] **Figma frames match the PDF.** Not yet: Figma has the 17 Dec design; the PDF has the 18 Dec redesign (green hero, pill buttons). Re-import, delete the "নমুনা নকশা" strip the import adds, rebuild components.
-- [ ] Decide whether to keep or delete the Figma page "Archive – first design" before submitting.
+- [x] Figma frames match the PDF (re-imported 18 Dec; concept strip and skip link removed; components rebuilt)
+- [ ] Decide whether to keep or delete the Figma pages "Archive – first design" and "Archive – 17 Dec design" before submitting.
 - [ ] Open the Figma link in a private window and check it.
 - [ ] Valid mobile number and email in the form (entry is rejected without them).
 - [ ] Screenshot the filled form; keep a copy of the PDF and the Figma version.
