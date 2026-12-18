@@ -1,10 +1,9 @@
 /* Shohoj Sheba design system. Every colour pair used for text is AA (4.5:1) or better; see check.mjs.
    Surfaces are told apart by a tone step, not by lines or shadows; high-contrast mode adds outlines back. */
-/* Noto Sans Bengali (SIL OFL 1.1), self-hosted so no visitor data goes to a font CDN. Variable font: one file per script covers 400-700. */
+/* Noto Sans Bengali (SIL OFL 1.1), self-hosted so no visitor data goes to a font CDN. Variable font: one file per script covers 400-700.
+   Bengali and Latin subsets only: the pages use no Latin Extended glyph, so those fall back to system-ui. */
 @font-face { font-family: 'Noto Sans Bengali'; font-weight: 400 700; font-display: swap; src: url(fonts/noto-sans-bengali-bengali.woff2) format('woff2');
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
-@font-face { font-family: 'Noto Sans Bengali'; font-weight: 400 700; font-display: swap; src: url(fonts/noto-sans-bengali-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Noto Sans Bengali'; font-weight: 400 700; font-display: swap; src: url(fonts/noto-sans-bengali-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
@@ -21,7 +20,6 @@
   --brand: #006a4e;          /* flag green */
   --brand-ink: #ffffff;
   --brand-deep: #00513b;
-  --brand-tint: #d8ebe2;     /* icon wells */
   --hero: #006a4e;           /* the home page's green field */
   --hero-ink: #ffffff;
   --hero-soft: #d6ebe2;      /* 5.4:1 on --hero */
@@ -64,7 +62,7 @@
 .hc {
   --ground: #000000; --canvas: #000000; --surface: #000000; --surface-2: #1a1a1a; --line: #ffffff; --edge: #ffffff;
   --ink: #ffffff; --ink-soft: #ffffff;
-  --brand: #ffe600; --brand-ink: #000000; --brand-deep: #ffe600; --brand-tint: #000000;
+  --brand: #ffe600; --brand-ink: #000000; --brand-deep: #ffe600;
   --hero: #000000; --hero-ink: #ffffff; --hero-soft: #ffffff;
   --accent: #ff8a8a; --link: #ffe600; --focus: #00e5ff;
   --error-bg: #000000; --ok-bg: #000000;
@@ -82,7 +80,7 @@ h3 { font-size: var(--t-md); font-weight: 600; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-img, svg { display: block; }
+svg { display: block; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
 .skip { position: absolute; left: -999px; }
@@ -185,7 +183,11 @@ a.tile:hover::after { transform: translateX(4px); }
 /* alerts */
 .alert { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); padding: var(--s4) var(--s5); border-radius: var(--radius); background: var(--error-bg); border: 1px solid var(--edge); border-left: 4px solid var(--accent); }
 .hc .alert { border-color: var(--accent); }
-.alert.ok { background: var(--ok-bg); border-left-color: var(--brand); }
+.alert > svg { color: var(--accent); }
+
+/* help panel: deep green, tap-to-call (home aside, service sidebar) */
+.help { background: var(--brand-deep); color: var(--brand-ink); }
+.hc .help { background: #000; color: #fff; }
 
 /* footer */
 .foot { background: var(--brand-deep); color: #fff; padding: var(--s8) 0 var(--s6); margin-top: var(--s9); }
@@ -194,6 +196,7 @@ a.tile:hover::after { transform: translateX(4px); }
 .foot a:hover { text-decoration-color: #fff; }
 .hc .foot a { color: #ffe600; }
 .foot .big { font-size: var(--t-lg); font-weight: 700; line-height: 1.3; }
+.foot .big + p { margin-top: var(--s3); }
 .foot .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--s6); margin-bottom: var(--s7); }
 .foot .cols b { font-size: var(--t-xs); opacity: .9; }
 .foot ul { list-style: none; padding: 0; margin: var(--s2) 0 0; }

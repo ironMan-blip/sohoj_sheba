@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>স্মার্ট কার্ড ড্রাইভিং লাইসেন্স | বিআরটিএ</title>
+<link rel="preload" href="fonts/noto-sans-bengali-bengali.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css">
 <style>
   .top { background: var(--canvas); }
@@ -86,9 +87,7 @@
   .side { display: grid; gap: var(--s3); } /* not sticky: at 896px+ tall it ran off laptop screens, hiding its last panel */
   .side .panel { padding: var(--s5); }
   .side h2 { font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft); margin-bottom: var(--s2); }
-  .side .help { background: var(--brand-deep); color: var(--brand-ink); }
   .side .help h2 { color: inherit; }
-  .hc .side .help { background: #000; color: #fff; }
   .side .tel { font-size: var(--t-xl); font-weight: 700; color: inherit; text-decoration: none; display: inline-flex; gap: var(--s2); align-items: center; min-height: var(--target); }
   .hc .side .tel { color: #ffe600; }
   .side .tel:hover { text-decoration: underline; }
@@ -269,7 +268,7 @@
       <div class="state">
         <h2>বিএসপি সাড়া না দিলে</h2>
         <div class="alert">
-          <svg width="24" height="24" aria-hidden="true" style="color:var(--accent)"><use href="#i-alert"/></svg>
+          <svg width="24" height="24" aria-hidden="true"><use href="#i-alert"/></svg>
           <div><b>বিএসপি এখন খোলা যাচ্ছে না</b><p>কয়েক মিনিট পর আবার চেষ্টা করুন। টাকা কেটে গিয়ে থাকলে আবার দেবেন না: আগে <a href="https://brta.cnsbd.com/">ফি জমা যাচাই করুন</a> বা ১৬১০৭ নম্বরে ফোন করুন।</p><a class="btn" href="https://bsp.brta.gov.bd/">আবার চেষ্টা করুন</a></div>
         </div>
       </div>
@@ -280,7 +279,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="cols">
-      <div><p class="big">বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ</p><p style="margin-top:var(--s3)">নিরাপদ, সুশৃঙ্খল ও পরিবেশবান্ধব সড়ক পরিবহন</p></div>
+      <div><p class="big">বাংলাদেশ সড়ক পরিবহন কর্তৃপক্ষ</p><p>নিরাপদ, সুশৃঙ্খল ও পরিবেশবান্ধব সড়ক পরিবহন</p></div>
       <div><b>সেবা</b><ul><li><a href="https://bsp.brta.gov.bd/">বিআরটিএ সার্ভিস পোর্টাল</a></li><li><a href="https://bsp.brta.gov.bd/feeCalculator">ফি ক্যালকুলেটর</a></li><li><a href="https://bsp.brta.gov.bd/bankList">ব্যাংকের তালিকা</a></li></ul></div>
       <div><b>তথ্য</b><ul><li><a href="https://brta.gov.bd/pages/office-citizen-charters/6922d8a2933eb65569df9729">সিটিজেন চার্টার</a></li><li><a href="https://brta.gov.bd/pages/legislative-informations">আইন ও বিধিমালা</a></li><li><a href="https://brta.gov.bd/pages/notices">নোটিশ</a></li></ul></div>
       <div><b>সাহায্য</b><ul><li><a href="tel:16107">কল সেন্টার ১৬১০৭</a></li><li><a href="https://grs.gov.bd/">অভিযোগ (জিআরএস)</a></li><li><a href="tel:333">সরকারি তথ্য ৩৩৩</a></li></ul></div>
