@@ -77,9 +77,11 @@ if (form) {
     .toLowerCase().replace(/\s+/g, ' ').trim();
   const run = () => {
     const q = norm(input.value);
+    const words = q.split(' '); // every word must match, in any order: "নবায়ন লাইসেন্স", "token tax"
     let shown = 0;
     for (const li of tiles) {
-      const hit = !q || norm(li.textContent + ' ' + (li.dataset.keywords || '')).includes(q);
+      const text = norm(li.textContent + ' ' + (li.dataset.keywords || ''));
+      const hit = !q || words.every(w => text.includes(w));
       li.hidden = !hit;
       shown += hit;
     }
