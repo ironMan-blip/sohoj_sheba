@@ -73,7 +73,7 @@
   details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
   details p { padding: 0 var(--s5) var(--s5); color: var(--ink-soft); max-width: 70ch; }
 
-  .side { position: sticky; top: var(--s5); display: grid; gap: var(--s4); }
+  .side { display: grid; gap: var(--s4); } /* not sticky: at 896px+ tall it ran off laptop screens, hiding its last panel */
   .side .panel { padding: var(--s5); }
   .side h2 { font-size: var(--t-xs); font-weight: 600; color: var(--ink-soft); margin-bottom: var(--s2); }
   .toc ol { list-style: none; margin: 0; padding: 0; }
@@ -100,7 +100,6 @@
     .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
     .facts dd { font-size: var(--t-md); }
     .layout { grid-template-columns: 1fr; gap: var(--s7); padding-top: var(--s6); }
-    .side { position: static; }
     .toc { display: none; } /* the page is one column here; the sections follow straight on */
     .docs { grid-template-columns: 1fr; gap: var(--s2); }
     .block + .block { margin-top: var(--s7); }
@@ -256,7 +255,7 @@
       </div>
       <div class="state">
         <h2>বিএসপি সাড়া না দিলে</h2>
-        <div class="alert" role="alert">
+        <div class="alert">
           <svg width="24" height="24" aria-hidden="true" style="color:var(--accent)"><use href="#i-alert"/></svg>
           <div><b>বিএসপি এখন খোলা যাচ্ছে না</b><p>কয়েক মিনিট পর আবার চেষ্টা করুন। টাকা কেটে গিয়ে থাকলে আবার দেবেন না: আগে <a href="https://brta.cnsbd.com/">ফি জমা যাচাই করুন</a> বা ১৬১০৭ নম্বরে ফোন করুন।</p><a class="btn" href="https://bsp.brta.gov.bd/">আবার চেষ্টা করুন</a></div>
         </div>
