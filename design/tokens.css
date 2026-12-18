@@ -106,6 +106,9 @@ img, svg { display: block; }
 .btn.ghost:hover { background: var(--surface); border-color: var(--brand); }
 .hc .btn.ghost { border-color: var(--brand); }
 
+/* concept label, only when served from the web (site.js) */
+.concept { margin: 0; padding: var(--s2) var(--gutter); background: var(--ink); color: var(--ground); font-size: var(--t-xs); text-align: center; }
+
 /* accessibility toolbar: a slim government strip */
 .toolbar { background: var(--brand-deep); color: #fff; }
 .hc .toolbar { background: #000; border-bottom: 1px solid #fff; }

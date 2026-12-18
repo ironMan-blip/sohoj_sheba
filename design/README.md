@@ -47,6 +47,14 @@ Setup: `npm install`, plus `brew install poppler` for `pdfunite`/`pdfinfo`. The 
 
 Where the site disagrees with itself (item 5), the design uses the process page's figures, because that page is newer and gives the validity periods.
 
+## Hosting it
+
+The pages copy BRTA's look and link to its real login, so a hosted copy must not pass for the official site:
+
+- Over http(s), `site.js` adds a "নমুনা নকশা / Design concept" strip on top. It stays off under `file://`, so the exported frames are unchanged. Both pages also carry `noindex`.
+- A `<meta>` CSP cannot forbid framing. Have the host send these headers so another site cannot embed the pages:
+  `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`.
+
 ## Into Figma
 
 1. Run `npm run export`.

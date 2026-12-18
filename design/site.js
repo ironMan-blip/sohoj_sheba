@@ -20,6 +20,10 @@ const ICONS = {
 };
 document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${
   Object.entries(ICONS).map(([id, d]) => `<symbol id="i-${id}" viewBox="0 0 24 24">${d}</symbol>`).join('')}</svg>`);
+// Served from the web, label the copy so nobody takes it for brta.gov.bd. Off under file:// so the competition
+// frames that export.mjs and check.mjs render stay as designed.
+if (location.protocol !== 'file:') document.body.insertAdjacentHTML('afterbegin',
+  '<p class="concept" role="note">নমুনা নকশা: এটি বিআরটিএর আসল ওয়েবসাইট নয়। আসল সাইট brta.gov.bd · Design concept, not the official BRTA site</p>');
 
 // Toolbar (text size, high contrast) and the service search. Modes live on <html> and persist per visitor.
 const root = document.documentElement;
@@ -69,6 +73,8 @@ if (form) {
   const input = form.querySelector('input');
   const tiles = [...document.querySelectorAll('#services .tiles > li')];
   const empty = document.querySelector('#search-empty');
+  // direction controls (RLO, isolates, marks) would let a crafted ?q= reorder the echoed text, so they never show
+  const BIDI = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
   const status = document.querySelector('#search-status');
   // NFC folds keyboard variants (য় as one or two code points); joiners some Bangla keyboards insert are dropped;
   // Bangla digits become ASCII and thousands commas go, so "4152", "৪১৫২" and "৪,১৫২" all match
@@ -86,13 +92,13 @@ if (form) {
       shown += hit;
     }
     empty.hidden = shown > 0;
-    empty.querySelector('q').textContent = input.value.trim();
+    empty.querySelector('q').textContent = input.value.replace(BIDI, '').trim();
     status.textContent = q ? (shown ? `${shown.toLocaleString('bn-BD')}টি সেবা পাওয়া গেছে` : 'কোনো সেবা পাওয়া যায়নি') : '';
   };
   input.addEventListener('input', run);
   // ?q= from a suggestion chip or a no-JS submit. Capped like the input's maxlength, since a crafted link's
   // text is echoed in the empty state. shortcut: a cap limits a spoofed message, it does not stop one.
-  if (params.get('q')) { input.value = params.get('q').slice(0, input.maxLength); run(); }
+  if (params.get('q')) { input.value = params.get('q').replace(BIDI, '').slice(0, input.maxLength); run(); }
   form.addEventListener('submit', e => { e.preventDefault(); run(); document.querySelector('#services').scrollIntoView(); });
   document.querySelector('#search-clear')?.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
 }
